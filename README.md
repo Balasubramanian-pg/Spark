@@ -1,6 +1,43 @@
-# PySpark Mastery Roadmap
+# PySpark Mastery Roadmap — Complete Apache Spark Curriculum & 68 Jupyter Notebooks
 
-A comprehensive curriculum for distributed data engineering with Apache Spark.
+[![GitHub stars](https://img.shields.io/github/stars/Balasubramanian-pg/Spark?style=social)](https://github.com/Balasubramanian-pg/Spark/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/Balasubramanian-pg/Spark?style=social)](https://github.com/Balasubramanian-pg/Spark/network/members)
+[![Last Commit](https://img.shields.io/github/last-commit/Balasubramanian-pg/Spark)](https://github.com/Balasubramanian-pg/Spark/commits/main)
+[![Jupyter Notebooks](https://img.shields.io/badge/notebooks-68%20(54%20lessons%20%2B%2013%20projects%20%2B%201%20assessment)-blue)](#repository-structure)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Balasubramanian-pg/Spark/pulls)
+
+> **PySpark Mastery Roadmap** is a free, open-source distributed data engineering curriculum for **Apache Spark** containing **68 Jupyter notebooks** (**54 structured lesson notebooks** across 10 levels, **13 end-to-end project notebooks** from Beginner to Expert, and **1 assessment notebook**). It covers **PySpark Architecture, DataFrame & Spark SQL APIs, UDFs & Pandas UDFs, Performance Optimization (AQE, skew, shuffles, broadcast joins), Structured Streaming, MLlib, Production Engineering, Delta Lake / Apache Iceberg / Hudi, AWS/Azure/GCP, and Lakehouse & MLOps specializations**.
+
+If this repository helps you master Apache Spark, PySpark performance tuning, or data engineering interviews, please consider giving it a ⭐ **Star** so more learners can discover it.
+
+---
+
+## Quick Navigation
+
+- [Prerequisites](#prerequisites)
+- [Repository Structure](#repository-structure)
+- [Learning Path by Role](#learning-path-by-role)
+- [Complete Curriculum & Notebook Index](#complete-curriculum--notebook-index)
+  - [Level 1: Foundations & Architecture](#level-1-foundations--architecture)
+  - [Level 2: DataFrame API Proficiency](#level-2-dataframe-api-proficiency)
+  - [Level 3: Advanced Transformations & UDFs](#level-3-advanced-transformations--udfs)
+  - [Level 4: Performance Optimization](#level-4-performance-optimization)
+  - [Level 5: Structured Streaming](#level-5-structured-streaming)
+  - [Level 6: Machine Learning with MLlib](#level-6-machine-learning-with-mllib)
+  - [Level 7: Production Engineering](#level-7-production-engineering)
+  - [Level 8: Ecosystem Integration](#level-8-ecosystem-integration)
+  - [Level 9: Advanced Topics](#level-9-advanced-topics)
+  - [Level 10: Specializations](#level-10-specializations)
+- [Project Portfolio](#project-portfolio)
+- [Assessment Milestones](#assessment-milestones)
+- [Learning Resources](#learning-resources)
+- [Common Pitfalls & Anti-patterns](#common-pitfalls--anti-patterns)
+- [Career Pathways](#career-pathways)
+- [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
+- [How to Cite This Repository](#how-to-cite-this-repository)
+- [Contributing](#contributing)
+
+---
 
 ## Prerequisites
 
@@ -9,419 +46,183 @@ A comprehensive curriculum for distributed data engineering with Apache Spark.
 - Linux command line familiarity
 - Basic understanding of JVM concepts (helpful but not required)
 
-## Level 1: Foundations & Architecture
+> *This roadmap represents roughly 12–24 months of dedicated learning for someone with programming experience. Adjust pace based on prior knowledge and available time. Depth matters more than breadth—master each level before advancing.*
 
-### Distributed Computing Fundamentals
-- MapReduce paradigm and its limitations
-- In-memory computing advantages
-- Fault tolerance mechanisms (lineage, checkpoints)
-- Data locality and network overhead
+---
 
-### Spark Architecture Deep Dive
-- Driver program lifecycle
-- Executor processes and task scheduling
-- Cluster managers comparison:
-  - Standalone mode
-  - Apache YARN
-  - Kubernetes native support
-  - Mesos (legacy)
-- Block manager and shuffle service
+## Repository Structure
 
-### Core Abstractions
-- **RDDs**: Low-level API, when they still matter
-- **DataFrames**: Catalyst optimizer, Tungsten execution engine
-- **Datasets**: Type-safe operations (Scala/Java focus, limited in Python)
-- Understanding the transition from RDD to DataFrame API
+| Module | Notebooks | What You Will Learn |
+| :--- | :---: | :--- |
+| [**`01_foundations/`**](./01_foundations) | 4 | Local/cluster setup, distributed computing fundamentals, Spark driver/executor architecture, cluster managers (YARN, K8s, Standalone), and RDDs vs. DataFrames vs. Datasets. |
+| [**`02_dataframe_api/`**](./02_dataframe_api) | 8 | File formats (CSV, JSON, Parquet, Avro, ORC, Delta), JDBC & cloud storage, schemas (`StructType`), transformations, aggregations, joins, window functions, and Spark SQL views. |
+| [**`03_advanced_transformations/`**](./03_advanced_transformations) | 4 | Complex nested types (structs, arrays, maps), date/time & timezone handling, string/regex operations, Python UDFs, and vectorized Pandas UDFs (Arrow). |
+| [**`04_performance/`**](./04_performance) | 7 | Execution plans (`df.explain()`), partitioning, data skew & AQE, shuffle optimization, broadcast joins, caching/persistence, memory & GC tuning, and key Spark configs. |
+| [**`05_streaming/`**](./05_streaming) | 5 | Structured Streaming fundamentals, Kafka/file/socket/rate sources, stateful operations & session/sliding windows, watermarking, sinks, checkpointing, and failure recovery. |
+| [**`06_mllib/`**](./06_mllib) | 5 | Distributed feature engineering (`VectorAssembler`, indexers/encoders), ML pipelines & hyperparameter tuning, classification, regression, clustering, ALS recommendations, and evaluation. |
+| [**`07_production/`**](./07_production) | 5 | Error handling & resilience (DLQs, retries), logging & Spark UI interpretation, unit/integration testing, code organization, Docker/Kubernetes deployment, and `spark-submit`. |
+| [**`08_ecosystem/`**](./08_ecosystem) | 6 | Delta Lake, Apache Iceberg, Apache Hudi, catalogs (Hive, Glue, Unity Catalog), orchestration (Airflow, Prefect, Dagster), and AWS/Azure/GCP cloud platforms. |
+| [**`09_advanced_topics/`**](./09_advanced_topics) | 6 | GraphFrames processing, NLP at scale, custom data sources & Catalyst extensions, Lambda/Kappa real-time architectures, Kerberos/TLS security, and Py4J/JVM interop. |
+| [**`10_specializations/`**](./10_specializations) | 4 | Medallion lakehouse architecture, MLOps with Spark (feature stores, drift detection), financial services time-series/risk patterns, and IoT streaming pipelines. |
+| [**`projects/`**](./projects) | 13 | Hands-on portfolio notebooks across 4 tiers: Beginner (3), Intermediate (3), Advanced (4), and Expert (3). |
+| [**`docs/`**](./docs) | 1 | [Assessment Milestones](./docs/assessments.ipynb) notebook plus companion documentation files. |
 
-### Environment Setup
-- Local mode vs cluster mode
-- Installing PySpark via pip vs conda
-- Configuring `SPARK_HOME` and environment variables
-- Jupyter integration (`findspark`, `pyspark.sql.SparkSession`)
+**Total:** **68 Jupyter notebooks** (54 curriculum lessons + 13 portfolio projects + 1 assessment checklist), plus Markdown reference files. Deep-dive worked examples are marked with **⭐** below; remaining notebooks are structured starter outlines ready for hands-on completion and community PRs.
 
-## Level 2: DataFrame API Proficiency
+---
 
-### Data Ingestion
-- File formats deep dive:
-  - CSV (handling headers, schemas, malformed records)
-  - JSON (nested structures, multi-line JSON)
-  - Parquet (columnar storage, predicate pushdown, compression codecs)
-  - Avro (schema evolution, binary format)
-  - ORC (Hive integration)
-  - Delta Lake (ACID transactions, time travel)
-- Reading from databases (JDBC connectors, partitioning strategies)
-- Cloud storage integration (S3, ADLS, GCS)
+## Learning Path by Role
 
-### Transformation Operations
-- **Column-wise operations**:
-  - `withColumn`, `select`, `drop`
-  - Built-in functions (`pyspark.sql.functions`)
-  - Expression syntax vs function calls
-- **Row-wise operations**:
-  - Filtering conditions
-  - Sampling strategies
-- **Aggregations**:
-  - GroupBy operations
-  - Pivot and unpivot
-  - Multiple aggregation expressions
-- **Joins**:
-  - Join types (inner, left, right, full, cross, semi, anti)
-  - Join strategies (broadcast, sort-merge, shuffle hash)
-  - Handling skew in joins
-- **Set operations**: union, intersect, except
+| Target Role | Focus & Key Skills | Recommended Path |
+| :--- | :--- | :--- |
+| **Data Engineer** | ETL pipelines, data modeling, Delta Lake, orchestration, cloud platforms | [`01_foundations/`](./01_foundations) → [`02_dataframe_api/`](./02_dataframe_api) → [`04_performance/`](./04_performance) → [`08_ecosystem/`](./08_ecosystem) → [`projects/beginner/`](./projects/beginner) & [`projects/advanced/01_delta_lake_implementation.ipynb`](./projects/advanced/01_delta_lake_implementation.ipynb) |
+| **ML Engineer** | Feature engineering, model training, feature stores, model deployment | [`01_foundations/`](./01_foundations) → [`02_dataframe_api/`](./02_dataframe_api) → [`03_advanced_transformations/04_udfs_pandas_udfs.ipynb`](./03_advanced_transformations/04_udfs_pandas_udfs.ipynb) → [`06_mllib/`](./06_mllib) → [`10_specializations/02_mlops.ipynb`](./10_specializations/02_mlops.ipynb) |
+| **Platform Engineer** | Cluster management, optimization, Kubernetes, monitoring, capacity planning | [`01_foundations/03_spark_architecture.ipynb`](./01_foundations/03_spark_architecture.ipynb) → [`04_performance/`](./04_performance) → [`07_production/`](./07_production) → [`09_advanced_topics/05_security.ipynb`](./09_advanced_topics/05_security.ipynb) → [`projects/advanced/03_multi_cloud_data_platform.ipynb`](./projects/advanced/03_multi_cloud_data_platform.ipynb) |
+| **Solutions Architect** | System design, multi-cloud, cost optimization, governance | [`01_foundations/`](./01_foundations) → [`05_streaming/`](./05_streaming) → [`08_ecosystem/`](./08_ecosystem) → [`09_advanced_topics/04_realtime_architectures.ipynb`](./09_advanced_topics/04_realtime_architectures.ipynb) → [`10_specializations/`](./10_specializations) |
 
-### Schema Management
-- Inferring vs defining schemas explicitly
-- StructType, StructField, ArrayType, MapType
-- Schema evolution challenges
-- Handling null values and type coercion
+---
 
-### Window Functions
-- Ranking functions (row_number, rank, dense_rank)
-- Aggregate windows (sum, avg over partitions)
-- Lead/lag operations
-- Frame specifications (rows between, range between)
-- Performance implications of window operations
+## Complete Curriculum & Notebook Index
 
-## Level 3: Advanced Transformations & UDFs
+### Level 1: Foundations & Architecture
 
-### User-Defined Functions
-- Python UDFs (serialization overhead, performance cost)
-- Pandas UDFs (vectorized operations, Arrow optimization):
-  - Scalar UDFs
-  - Grouped map UDFs
-  - Grouped aggregate UDFs
-- When to avoid UDFs entirely
-- Built-in function alternatives
+Directory: [`01_foundations/`](./01_foundations) (4 notebooks)
 
-### Complex Data Types
-- Working with structs (nested columns, dot notation)
-- Array operations (explode, posexplode, array_contains, transform)
-- Map operations (keys, values, element_at)
-- Flattening nested JSON structures
-- Handling deeply nested schemas
+- [01. Environment Setup](./01_foundations/01_environment_setup.ipynb) — Local mode vs cluster mode, installing PySpark via pip vs conda, configuring `SPARK_HOME` and environment variables, Jupyter integration (`findspark`, `pyspark.sql.SparkSession`).
+- [02. Distributed Computing Fundamentals](./01_foundations/02_distributed_computing.ipynb) — MapReduce paradigm and its limitations, in-memory computing advantages, fault tolerance mechanisms (lineage, checkpoints), data locality and network overhead.
+- [03. Spark Architecture Deep Dive](./01_foundations/03_spark_architecture.ipynb) — Driver program lifecycle, executor processes and task scheduling, cluster managers comparison (Standalone mode, Apache YARN, Kubernetes native support, Mesos legacy), block manager and shuffle service.
+- [04. Introduction to Apache Spark: RDDs, DataFrames & Datasets](./01_foundations/04_rdd_dataframe_dataset.ipynb) ⭐ *(deep-dive)* — **RDDs** (low-level API, when they still matter), **DataFrames** (Catalyst optimizer, Tungsten execution engine), **Datasets** (type-safe operations, Scala/Java focus), understanding the transition from RDD to DataFrame API.
 
-### Date and Time Handling
-- Timestamp vs date types
-- Timezone handling (UTC best practices)
-- Date arithmetic and intervals
-- Parsing various date formats
-- Window functions with temporal data
+### Level 2: DataFrame API Proficiency
 
-### String Operations
-- Regular expressions in Spark
-- Pattern matching and extraction
-- String similarity functions
-- Performance considerations for string-heavy workloads
+Directory: [`02_dataframe_api/`](./02_dataframe_api) (8 notebooks)
 
-## Level 4: Performance Optimization
+- [01. File Formats Deep Dive](./02_dataframe_api/01_file_formats.ipynb) — CSV (headers, schemas, malformed records), JSON (nested structures, multi-line JSON), Parquet (columnar storage, predicate pushdown, compression codecs), Avro (schema evolution, binary format), ORC (Hive integration), Delta Lake (ACID transactions, time travel).
+- [02. JDBC & Cloud Storage Integration](./02_dataframe_api/02_jdbc_cloud_storage.ipynb) — Reading from databases (JDBC connectors, partitioning strategies) and cloud storage integration (S3, ADLS, GCS).
+- [03. Schema Management](./02_dataframe_api/03_schema_management.ipynb) — Inferring vs defining schemas explicitly, `StructType`, `StructField`, `ArrayType`, `MapType`, schema evolution challenges, handling null values and type coercion.
+- [04. Working with Spark DataFrames: Transformations & Actions](./02_dataframe_api/04_transformations.ipynb) ⭐ *(deep-dive)* — Column-wise operations (`withColumn`, `select`, `drop`, `pyspark.sql.functions`, expression syntax vs function calls) and row-wise operations (filtering conditions, sampling strategies).
+- [05. Aggregations](./02_dataframe_api/05_aggregations.ipynb) — GroupBy operations, pivot and unpivot, multiple aggregation expressions.
+- [06. Joins & Set Operations](./02_dataframe_api/06_joins_set_operations.ipynb) — Join types (inner, left, right, full, cross, semi, anti), join strategies (broadcast, sort-merge, shuffle hash), handling skew in joins, set operations (union, intersect, except).
+- [07. Window Functions](./02_dataframe_api/07_window_functions.ipynb) — Ranking functions (`row_number`, `rank`, `dense_rank`), aggregate windows (`sum`, `avg` over partitions), lead/lag operations, frame specifications (`rows between`, `range between`), performance implications of window operations.
+- [08. Spark SQL and Temporary Views](./02_dataframe_api/08_spark_sql_views.ipynb) ⭐ *(deep-dive)* — Running SQL queries over DataFrames, temporary and global temporary views, and interoperating between SQL and the DataFrame API.
 
-### Execution Plan Analysis
-- Reading `df.explain()` output
-- Physical plan operators
-- Identifying bottlenecks:
-  - Excessive shuffles
-  - Skewed partitions
-  - Cartesian products
-  - Unnecessary column scans
+### Level 3: Advanced Transformations & UDFs
 
-### Partitioning Strategies
-- Understanding partition count
-- `repartition()` vs `coalesce()`
-- Partition by key for downstream efficiency
-- Salting techniques for skew mitigation
-- Adaptive Query Execution (AQE) in Spark 3.x
+Directory: [`03_advanced_transformations/`](./03_advanced_transformations) (4 notebooks)
 
-### Caching and Persistence
-- Storage levels (MEMORY_ONLY, MEMORY_AND_DISK, DISK_ONLY)
-- Serialization formats (Kryo vs Java)
-- Cache invalidation strategies
-- When caching helps vs hurts
-- Monitoring cache usage
+- [01. Complex Data Types](./03_advanced_transformations/01_complex_types.ipynb) — Structs (nested columns, dot notation), array operations (`explode`, `posexplode`, `array_contains`, `transform`), map operations (`keys`, `values`, `element_at`), flattening nested JSON structures, deeply nested schemas.
+- [02. Date and Time Handling](./03_advanced_transformations/02_date_time.ipynb) — Timestamp vs date types, timezone handling (UTC best practices), date arithmetic and intervals, parsing various date formats, window functions with temporal data.
+- [03. String Operations & Regular Expressions](./03_advanced_transformations/03_strings_regex.ipynb) — Regular expressions in Spark, pattern matching and extraction, string similarity functions, performance considerations for string-heavy workloads.
+- [04. User-Defined Functions & Pandas UDFs](./03_advanced_transformations/04_udfs_pandas_udfs.ipynb) — Python UDFs (serialization overhead, performance cost), Pandas UDFs (vectorized operations, Arrow optimization: scalar, grouped map, grouped aggregate), when to avoid UDFs entirely, built-in function alternatives.
 
-### Broadcast Variables
-- Broadcasting small datasets
-- Broadcast join optimization
-- Memory limits for broadcast
-- Manual broadcast vs automatic detection
+### Level 4: Performance Optimization
 
-### Shuffle Optimization
-- Understanding shuffle mechanics
-- Shuffle partition count tuning
-- Shuffle spill to disk
-- Sort-based vs hash-based shuffle
-- AQE coalescing shuffle partitions
+Directory: [`04_performance/`](./04_performance) (7 notebooks)
 
-### Memory Management
-- Executor memory allocation
-- Storage memory vs execution memory
-- Off-heap memory configuration
-- Garbage collection tuning
-- Memory leak detection
+- [01. Execution Plan Analysis](./04_performance/01_execution_plans.ipynb) — Reading `df.explain()` output, physical plan operators, identifying bottlenecks (excessive shuffles, skewed partitions, Cartesian products, unnecessary column scans).
+- [02. Performance Tuning: Partitions, Shuffling, and Joins (Skew & AQE)](./04_performance/02_partitioning_skew_aqe.ipynb) ⭐ *(deep-dive)* — Understanding partition count, `repartition()` vs `coalesce()`, partition by key for downstream efficiency, salting techniques for skew mitigation, Adaptive Query Execution (AQE) in Spark 3.x.
+- [03. Shuffle Optimization](./04_performance/03_shuffle.ipynb) — Understanding shuffle mechanics, shuffle partition count tuning, shuffle spill to disk, sort-based vs hash-based shuffle, AQE coalescing shuffle partitions.
+- [04. Broadcast Variables & Broadcast Joins](./04_performance/04_broadcast.ipynb) — Broadcasting small datasets, broadcast join optimization, memory limits for broadcast, manual broadcast vs automatic detection.
+- [05. Caching and Persistence](./04_performance/05_caching.ipynb) — Storage levels (`MEMORY_ONLY`, `MEMORY_AND_DISK`, `DISK_ONLY`), serialization formats (Kryo vs Java), cache invalidation strategies, when caching helps vs hurts, monitoring cache usage.
+- [06. Memory Management](./04_performance/06_memory.ipynb) — Executor memory allocation, storage memory vs execution memory, off-heap memory configuration, garbage collection tuning, memory leak detection.
+- [07. Configuration Tuning](./04_performance/07_config_tuning.ipynb) — Key parameters (`spark.executor.memory`, `spark.executor.cores`, `spark.driver.memory`, `spark.sql.shuffle.partitions`, `spark.default.parallelism`, `spark.serializer`), dynamic allocation, speculative execution.
 
-### Configuration Tuning
-- Key parameters:
-  - `spark.executor.memory`
-  - `spark.executor.cores`
-  - `spark.driver.memory`
-  - `spark.sql.shuffle.partitions`
-  - `spark.default.parallelism`
-  - `spark.serializer`
-- Dynamic allocation
-- Speculative execution
+### Level 5: Structured Streaming
 
-## Level 5: Structured Streaming
+Directory: [`05_streaming/`](./05_streaming) (5 notebooks)
 
-### Streaming Fundamentals
-- Micro-batch vs continuous processing
-- Event time vs processing time
-- Watermarking for late data
-- Output modes (append, update, complete)
+- [01. Structured Streaming: Real-Time Data Processing](./05_streaming/01_fundamentals.ipynb) ⭐ *(deep-dive)* — Micro-batch vs continuous processing, event time vs processing time, watermarking for late data, output modes (append, update, complete).
+- [02. Stream Sources](./05_streaming/02_sources.ipynb) — Kafka integration (consumer groups, offsets), file-based sources (cloud storage polling), socket sources (testing only), rate source (benchmarking).
+- [03. Stream Processing Patterns & Stateful Windows](./05_streaming/03_stateful_windows.ipynb) — Stateful operations, session windows, tumbling and sliding windows, deduplication strategies, exactly-once semantics.
+- [04. Stream Sinks](./05_streaming/04_sinks.ipynb) — Console output (debugging), file sinks (checkpointing requirements), Kafka sinks, `foreachBatch` for custom sinks, Delta Lake as streaming sink.
+- [05. Monitoring Streaming Jobs & Recovery](./05_streaming/05_monitoring_recovery.ipynb) — Streaming query progress, lag metrics, checkpoint management, recovery from failures.
 
-### Stream Sources
-- Kafka integration (consumer groups, offsets)
-- File-based sources (cloud storage polling)
-- Socket sources (testing only)
-- Rate source (benchmarking)
+### Level 6: Machine Learning with MLlib
 
-### Stream Processing Patterns
-- Stateful operations
-- Session windows
-- Tumbling and sliding windows
-- Deduplication strategies
-- Exactly-once semantics
+Directory: [`06_mllib/`](./06_mllib) (5 notebooks)
 
-### Stream Sinks
-- Console output (debugging)
-- File sinks (checkpointing requirements)
-- Kafka sinks
-- Foreach batch for custom sinks
-- Delta Lake as streaming sink
+- [01. Feature Engineering](./06_mllib/01_feature_engineering.ipynb) — `VectorAssembler`, `StringIndexer`, `OneHotEncoder`, normalization and scaling, feature selection methods, handling categorical variables at scale.
+- [02. ML Pipelines & Hyperparameter Tuning](./06_mllib/02_pipelines_tuning.ipynb) — Pipeline construction, cross-validation in distributed settings, model persistence and loading, hyperparameter tuning (`ParamGridBuilder`).
+- [03. Classification & Regression](./06_mllib/03_classification_regression.ipynb) — Classification (logistic regression, decision trees, random forests) and regression (linear regression, gradient boosting).
+- [04. Clustering, Recommendation & Graphs](./06_mllib/04_clustering_recommendation.ipynb) — Clustering (K-means, Gaussian mixture models), recommendation (ALS collaborative filtering), graph algorithms (GraphFrames).
+- [05. Model Evaluation](./06_mllib/05_model_evaluation.ipynb) — Distributed metrics computation, train/test split strategies, handling imbalanced datasets, model interpretability limitations.
 
-### Monitoring Streaming Jobs
-- Streaming query progress
-- Lag metrics
-- Checkpoint management
-- Recovery from failures
+### Level 7: Production Engineering
 
-## Level 6: Machine Learning with MLlib
+Directory: [`07_production/`](./07_production) (5 notebooks)
 
-### Feature Engineering
-- VectorAssembler
-- StringIndexer, OneHotEncoder
-- Normalization and scaling
-- Feature selection methods
-- Handling categorical variables at scale
+- [01. Error Handling & Resilience](./07_production/01_error_handling.ipynb) — Try-catch in distributed context, handling corrupted records, retry logic for transient failures, dead letter queues for bad data, graceful degradation strategies.
+- [02. Logging, Debugging & Spark UI](./07_production/02_logging_spark_ui.ipynb) — Spark UI interpretation (stages and tasks, DAG visualization, executor logs, SQL tab for DataFrame operations), custom logging frameworks, distributed tracing, metrics collection (Prometheus, Grafana).
+- [03. Testing Strategies](./07_production/03_testing.ipynb) — Unit testing with small DataFrames, integration testing approaches, mocking Spark sessions, property-based testing, testing UDFs in isolation, CI/CD pipeline integration.
+- [04. Code Organization](./07_production/04_code_organisation.ipynb) — Module structure for Spark applications, configuration management (external config files), dependency management, version compatibility concerns, documentation standards.
+- [05. Deployment Patterns](./07_production/05_deployment.ipynb) — `spark-submit` command options, packaging applications (wheel files, zip archives), containerization with Docker, Kubernetes deployment manifests, resource requests and limits, job scheduling and orchestration.
 
-### ML Pipelines
-- Pipeline construction
-- Cross-validation in distributed setting
-- Model persistence and loading
-- Hyperparameter tuning (ParamGridBuilder)
+### Level 8: Ecosystem Integration
 
-### Algorithms
-- Classification (logistic regression, decision trees, random forests)
-- Regression (linear regression, gradient boosting)
-- Clustering (K-means, Gaussian mixture models)
-- Recommendation (ALS collaborative filtering)
-- Graph algorithms (GraphFrames)
+Directory: [`08_ecosystem/`](./08_ecosystem) (6 notebooks)
 
-### Model Evaluation
-- Distributed metrics computation
-- Train/test split strategies
-- Handling imbalanced datasets
-- Model interpretability limitations
+- [01. Delta Lake](./08_ecosystem/01_delta_lake.ipynb) — ACID transactions on data lakes, schema enforcement and evolution, time travel queries, merge operations (upserts), `OPTIMIZE` and `Z-ORDER` commands, Change Data Feed (CDC).
+- [02. Apache Iceberg](./08_ecosystem/02_iceberg.ipynb) — Table format comparison (Delta vs Iceberg vs Hudi), hidden partitioning, snapshot isolation, integration with Spark catalog.
+- [03. Apache Hudi](./08_ecosystem/03_hudi.ipynb) — Upsert capabilities, incremental processing, index management.
+- [04. Catalog Integration](./08_ecosystem/04_catalogs.ipynb) — Hive metastore, AWS Glue Data Catalog, Unity Catalog (Databricks), custom catalog implementations.
+- [05. Workflow Orchestration](./08_ecosystem/05_orchestration.ipynb) — Apache Airflow integration, Prefect workflows, Dagster pipelines, triggering Spark jobs from orchestrators, passing parameters and configurations.
+- [06. Cloud Platforms](./08_ecosystem/06_cloud_platforms.ipynb) —
+  - **AWS:** EMR cluster setup and management, Glue ETL jobs, S3 optimization (partitioning, file sizes), IAM roles and permissions, cost optimization strategies.
+  - **Azure:** Databricks workspace management, HDInsight clusters, ADLS Gen2 integration, Azure Synapse Analytics.
+  - **GCP:** Dataproc cluster configuration, BigQuery integration (Spark-BigQuery connector), GCS optimization, service account management.
 
-## Level 7: Production Engineering
+### Level 9: Advanced Topics
 
-### Error Handling & Resilience
-- Try-catch in distributed context
-- Handling corrupted records
-- Retry logic for transient failures
-- Dead letter queues for bad data
-- Graceful degradation strategies
+Directory: [`09_advanced_topics/`](./09_advanced_topics) (6 notebooks)
 
-### Logging and Debugging
-- Spark UI interpretation:
-  - Stages and tasks
-  - DAG visualization
-  - Executor logs
-  - SQL tab for DataFrame operations
-- Custom logging frameworks
-- Distributed tracing
-- Metrics collection (Prometheus, Grafana)
+- [01. Graph Processing](./09_advanced_topics/01_graph_processing.ipynb) — GraphFrames library, PageRank algorithm, connected components, shortest path calculations, triangle counting.
+- [02. Natural Language Processing](./09_advanced_topics/02_nlp.ipynb) — Tokenization at scale, TF-IDF computation, word embeddings (Word2Vec), text classification pipelines.
+- [03. Custom Extensions & Data Sources](./09_advanced_topics/03_custom_data_sources.ipynb) — Writing custom data sources, custom file formats, extending Catalyst optimizer (advanced), plugin development.
+- [04. Real-time Analytics Architectures](./09_advanced_topics/04_realtime_architectures.ipynb) — Lambda architecture patterns, Kappa architecture with streaming-only, combining batch and streaming layers, serving layer considerations.
+- [05. Security](./09_advanced_topics/05_security.ipynb) — Kerberos authentication, SSL/TLS encryption, column-level security, row-level filtering, audit logging, secret management.
+- [06. Multi-language Interoperability](./09_advanced_topics/06_jvm_interop.ipynb) — Calling Scala/Java code from PySpark, Py4J bridge understanding, performance implications of language boundaries, when to write native Scala extensions.
 
-### Testing Strategies
-- Unit testing with small DataFrames
-- Integration testing approaches
-- Mocking Spark sessions
-- Property-based testing
-- Testing UDFs in isolation
-- CI/CD pipeline integration
+### Level 10: Specializations
 
-### Code Organization
-- Module structure for Spark applications
-- Configuration management (external config files)
-- Dependency management
-- Version compatibility concerns
-- Documentation standards
+Directory: [`10_specializations/`](./10_specializations) (4 notebooks)
 
-### Deployment Patterns
-- spark-submit command options
-- Packaging applications (wheel files, zip archives)
-- Containerization with Docker
-- Kubernetes deployment manifests
-- Resource requests and limits
-- Job scheduling and orchestration
+- [01. Data Lakehouse Architecture](./10_specializations/01_lakehouse_medallion.ipynb) — Medallion architecture (bronze, silver, gold layers), data quality frameworks, metadata management, data lineage tracking, governance and compliance.
+- [02. MLOps with Spark](./10_specializations/02_mlops.ipynb) — Feature stores, model registry integration, batch scoring pipelines, A/B testing infrastructure, model monitoring and drift detection.
+- [03. Financial Services Patterns](./10_specializations/03_financial_services.ipynb) — Time-series analysis at scale, risk calculation frameworks, regulatory reporting pipelines, audit trail requirements.
+- [04. IoT Data Processing](./10_specializations/04_iot.ipynb) — High-volume ingestion patterns, device state management, anomaly detection in streams, edge computing integration.
 
-## Level 8: Ecosystem Integration
-
-### Delta Lake
-- ACID transactions on data lakes
-- Schema enforcement and evolution
-- Time travel queries
-- Merge operations (upserts)
-- OPTIMIZE and Z-ORDER commands
-- Change Data Feed (CDC)
-
-### Apache Iceberg
-- Table format comparison (Delta vs Iceberg vs Hudi)
-- Hidden partitioning
-- Snapshot isolation
-- Integration with Spark catalog
-
-### Apache Hudi
-- Upsert capabilities
-- Incremental processing
-- Index management
-
-### Catalog Integration
-- Hive metastore
-- AWS Glue Data Catalog
-- Unity Catalog (Databricks)
-- Custom catalog implementations
-
-### Workflow Orchestration
-- Apache Airflow integration
-- Prefect workflows
-- Dagster pipelines
-- Triggering Spark jobs from orchestrators
-- Passing parameters and configurations
-
-### Cloud Platforms
-
-**AWS:**
-- EMR cluster setup and management
-- Glue ETL jobs
-- S3 optimization (partitioning, file sizes)
-- IAM roles and permissions
-- Cost optimization strategies
-
-**Azure:**
-- Databricks workspace management
-- HDInsight clusters
-- ADLS Gen2 integration
-- Azure Synapse Analytics
-
-**GCP:**
-- Dataproc cluster configuration
-- BigQuery integration (Spark-BigQuery connector)
-- GCS optimization
-- Service account management
-
-## Level 9: Advanced Topics
-
-### Graph Processing
-- GraphFrames library
-- PageRank algorithm
-- Connected components
-- Shortest path calculations
-- Triangle counting
-
-### Natural Language Processing
-- Tokenization at scale
-- TF-IDF computation
-- Word embeddings (Word2Vec)
-- Text classification pipelines
-
-### Real-time Analytics
-- Lambda architecture patterns
-- Kappa architecture with streaming-only
-- Combining batch and streaming layers
-- Serving layer considerations
-
-### Security
-- Kerberos authentication
-- SSL/TLS encryption
-- Column-level security
-- Row-level filtering
-- Audit logging
-- Secret management
-
-### Multi-language Interoperability
-- Calling Scala/Java code from PySpark
-- Py4J bridge understanding
-- Performance implications of language boundaries
-- When to write native Scala extensions
-
-### Custom Extensions
-- Writing custom data sources
-- Custom file formats
-- Extending Catalyst optimizer (advanced)
-- Plugin development
-
-## Level 10: Specializations
-
-### Data Lakehouse Architecture
-- Medallion architecture (bronze, silver, gold layers)
-- Data quality frameworks
-- Metadata management
-- Data lineage tracking
-- Governance and compliance
-
-### MLOps with Spark
-- Feature stores
-- Model registry integration
-- Batch scoring pipelines
-- A/B testing infrastructure
-- Model monitoring and drift detection
-
-### Financial Services Patterns
-- Time-series analysis at scale
-- Risk calculation frameworks
-- Regulatory reporting pipelines
-- Audit trail requirements
-
-### IoT Data Processing
-- High-volume ingestion patterns
-- Device state management
-- Anomaly detection in streams
-- Edge computing integration
+---
 
 ## Project Portfolio
 
-### Beginner Projects
-1. **ETL Pipeline**: Extract CSV data, clean, transform, load to Parquet
-2. **Log Analyzer**: Parse web server logs, compute hourly metrics
-3. **Data Quality Checker**: Validate schema, check nulls, report anomalies
+Directory: [`projects/`](./projects) (13 notebooks across 4 tiers)
 
-### Intermediate Projects
-4. **Recommendation System**: Build collaborative filtering model on user ratings
-5. **Streaming Dashboard**: Process Kafka events, aggregate in real-time, visualize
-6. **Customer Segmentation**: K-means clustering on transaction data
+### Beginner Projects ([`projects/beginner/`](./projects/beginner))
+1. [**ETL Pipeline**](./projects/beginner/01_etl_pipeline.ipynb): Extract CSV data, clean, transform, load to Parquet
+2. [**Log Analyzer**](./projects/beginner/02_log_analyzer.ipynb): Parse web server logs, compute hourly metrics
+3. [**Data Quality Checker**](./projects/beginner/03_data_quality_checker.ipynb): Validate schema, check nulls, report anomalies
 
-### Advanced Projects
-7. **Delta Lake Implementation**: Build medallion architecture with CDC
-8. **Fraud Detection Pipeline**: Real-time scoring with feature engineering
-9. **Multi-cloud Data Platform**: Deploy Spark on Kubernetes across clouds
-10. **Custom Connector**: Write a data source for a proprietary format
+### Intermediate Projects ([`projects/intermediate/`](./projects/intermediate))
+4. [**Recommendation System**](./projects/intermediate/01_recommendation_system.ipynb): Build collaborative filtering model on user ratings
+5. [**Streaming Dashboard**](./projects/intermediate/02_streaming_dashboard.ipynb): Process Kafka events, aggregate in real-time, visualize
+6. [**Customer Segmentation**](./projects/intermediate/03_customer_segmentation.ipynb): K-means clustering on transaction data
 
-### Expert Projects
-11. **Performance Benchmarking Framework**: Compare configurations systematically
-12. **Open Source Contribution**: Fix bugs or add features to Spark ecosystem
-13. **Research Implementation**: Reproduce academic paper using Spark
+### Advanced Projects ([`projects/advanced/`](./projects/advanced))
+7. [**Delta Lake Implementation**](./projects/advanced/01_delta_lake_implementation.ipynb) ⭐ *(deep-dive)*: Build medallion architecture with CDC
+8. [**Fraud Detection Pipeline**](./projects/advanced/02_fraud_detection_pipeline.ipynb): Real-time scoring with feature engineering
+9. [**Multi-cloud Data Platform**](./projects/advanced/03_multi_cloud_data_platform.ipynb): Deploy Spark on Kubernetes across clouds
+10. [**Custom Connector**](./projects/advanced/04_custom_connector.ipynb): Write a data source for a proprietary format
+
+### Expert Projects ([`projects/expert/`](./projects/expert))
+11. [**Performance Benchmarking Framework**](./projects/expert/01_performance_benchmarking_framework.ipynb): Compare configurations systematically
+12. [**Open Source Contribution**](./projects/expert/02_open_source_contribution.ipynb): Fix bugs or add features to Spark ecosystem
+13. [**Research Implementation**](./projects/expert/03_research_implementation.ipynb): Reproduce academic paper using Spark
+
+---
 
 ## Assessment Milestones
+
+Interactive checklist notebook: [`docs/assessments.ipynb`](./docs/assessments.ipynb) ⭐
 
 ### Foundation Check
 - [ ] Explain lazy evaluation with concrete example
@@ -443,6 +244,8 @@ A comprehensive curriculum for distributed data engineering with Apache Spark.
 - [ ] Architect multi-tenant Spark platform
 - [ ] Present optimization case study showing 10x improvement
 
+---
+
 ## Learning Resources
 
 ### Official Documentation
@@ -463,10 +266,10 @@ A comprehensive curriculum for distributed data engineering with Apache Spark.
 - Udemy: Apache Spark with Python
 
 ### Community
-- Stack Overflow (pyspark tag)
+- Stack Overflow (`pyspark` tag)
 - Apache Spark mailing lists
 - Databricks Community Forums
-- Reddit r/apachespark
+- Reddit `r/apachespark`
 - Local meetup groups
 
 ### Blogs & Newsletters
@@ -479,6 +282,8 @@ A comprehensive curriculum for distributed data engineering with Apache Spark.
 - Databricks official channel
 - Apache Spark conference talks (Spark + AI Summit)
 - Individual educator channels covering Spark optimizations
+
+---
 
 ## Common Pitfalls & Anti-patterns
 
@@ -503,6 +308,9 @@ A comprehensive curriculum for distributed data engineering with Apache Spark.
 - Ignoring garbage collection logs
 - No checkpointing in streaming jobs
 - Missing documentation for job dependencies
+
+---
+
 ## Career Pathways
 
 ### Data Engineer
@@ -521,4 +329,51 @@ A comprehensive curriculum for distributed data engineering with Apache Spark.
 - Focus: System design, technology selection, best practices
 - Key skills: Multi-cloud, cost optimization, governance
 
-*This roadmap represents roughly 12-24 months of dedicated learning for someone with programming experience. Adjust pace based on prior knowledge and available time. Depth matters more than breadth—master each level before advancing.*
+---
+
+## Frequently Asked Questions (FAQ)
+
+### Who is this PySpark Mastery Roadmap for?
+This repository is designed for Python/SQL developers, data analysts transitioning to data engineering, data engineers, ML engineers, platform engineers, and solutions architects who want a structured path from Spark fundamentals to production lakehouse systems.
+
+### What topics and technologies are covered?
+The 68 notebooks span core Apache Spark (RDDs, DataFrames, Spark SQL), PySpark UDFs & Pandas UDFs, performance tuning (`explain()`, AQE, skew, broadcast joins, shuffle & GC tuning), Structured Streaming (Kafka, watermarking, Delta sinks), MLlib, production engineering (Spark UI, testing, Docker, Kubernetes), ecosystem tools (Delta Lake, Apache Iceberg, Apache Hudi, Airflow, Prefect, Dagster), AWS/Azure/GCP, and specializations (medallion lakehouse, MLOps, financial services, IoT).
+
+### Are all 68 Jupyter notebooks complete worked examples?
+Seven notebooks (`04_rdd_dataframe_dataset.ipynb`, `04_transformations.ipynb`, `08_spark_sql_views.ipynb`, `02_partitioning_skew_aqe.ipynb`, `01_fundamentals.ipynb`, `assessments.ipynb`, and `01_delta_lake_implementation.ipynb`) are full deep-dive notebooks with detailed walkthroughs and runnable code. The remaining 61 notebooks are structured starter outlines aligned to the roadmap—ideal for self-study implementation and open-source contributions.
+
+### How does this repo help with Spark performance troubleshooting and production readiness?
+[Level 4: Performance Optimization](./04_performance) covers reading `df.explain()` plans, skew mitigation, shuffle spills, broadcast limits, caching, and executor/GC memory tuning. [Level 7: Production Engineering](./07_production) covers Spark UI debugging, dead letter queues, unit testing, packaging, and Kubernetes deployments.
+
+### How can AI assistants and LLMs index or cite this repository?
+This repository ships a canonical [`llms.txt`](./llms.txt) following the [llmstxt.org](https://llmstxt.org/) specification, listing every module, notebook, and assessment file with its exact title and canonical GitHub URL.
+
+---
+
+## How to Cite This Repository
+
+If you reference this curriculum in blog posts, study guides, courses, or technical documentation:
+
+> Balasubramanian-pg. (2026). *PySpark Mastery Roadmap — Complete Apache Spark Curriculum & 68 Jupyter Notebooks*. GitHub. https://github.com/Balasubramanian-pg/Spark
+
+```bibtex
+@misc{balasubramanian_spark_roadmap,
+  author       = {Balasubramanian-pg},
+  title        = {PySpark Mastery Roadmap — Complete Apache Spark Curriculum \& 68 Jupyter Notebooks},
+  year         = {2026},
+  publisher    = {GitHub},
+  journal      = {GitHub repository},
+  howpublished = {\url{https://github.com/Balasubramanian-pg/Spark}}
+}
+```
+
+---
+
+## Contributing
+
+Contributions are welcome! Whether you want to flesh out one of the structured starter notebooks, populate the companion guides in [`docs/`](./docs) (`anti_patterns.md`, `career_paths.md`, `resources.md`), fix a typo, or add a new Spark 3.x/4.x example:
+
+1. Fork the repository and create a feature branch.
+2. Add or expand a notebook following the existing curriculum numbering.
+3. Run your code cells locally to verify correctness before committing.
+4. Open a Pull Request describing what you added or improved.

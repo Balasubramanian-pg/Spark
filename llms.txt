@@ -1,0 +1,138 @@
+# PySpark Mastery Roadmap
+
+> A free, open-source distributed data engineering curriculum for Apache Spark with 68 Jupyter notebooks (54 structured lessons across 10 levels, 13 portfolio projects from Beginner to Expert, and 1 assessment checklist notebook), authored by Balasubramanian-pg.
+
+This repository covers PySpark architecture, DataFrame & Spark SQL APIs, UDFs & Pandas UDFs, performance tuning (AQE, skew, shuffles, broadcast joins, caching, GC), Structured Streaming (Kafka, watermarking, Delta sinks), MLlib, production engineering (Spark UI, testing, Docker, Kubernetes), Delta Lake, Apache Iceberg, Apache Hudi, Airflow/Prefect/Dagster orchestration, AWS/Azure/GCP, and Lakehouse/MLOps/FinServ/IoT specializations.
+
+Seven notebooks are full deep-dive walkthroughs with runnable code (marked `[deep-dive]`); the remaining 61 are structured starter outlines aligned to the roadmap.
+
+## Core Entry Points
+
+- [README.md — Full Curriculum & Roadmap](https://github.com/Balasubramanian-pg/Spark/blob/main/README.md): Complete overview, structure table, role-based learning paths, FAQ, and BibTeX citation.
+- [Assessment Milestones (notebook)](https://github.com/Balasubramanian-pg/Spark/blob/main/docs/assessments.ipynb): Foundation, Intermediate, Advanced, and Expert self-assessment checks `[deep-dive]`.
+- [Project Portfolio](https://github.com/Balasubramanian-pg/Spark/tree/main/projects): 13 hands-on Apache Spark project notebooks across 4 difficulty tiers.
+
+## Level 1: Foundations & Architecture
+
+- [Folder: 01_foundations/](https://github.com/Balasubramanian-pg/Spark/tree/main/01_foundations)
+- [01. Environment Setup](https://github.com/Balasubramanian-pg/Spark/blob/main/01_foundations/01_environment_setup.ipynb)
+- [02. Distributed Computing Fundamentals](https://github.com/Balasubramanian-pg/Spark/blob/main/01_foundations/02_distributed_computing.ipynb)
+- [03. Spark Architecture Deep Dive](https://github.com/Balasubramanian-pg/Spark/blob/main/01_foundations/03_spark_architecture.ipynb)
+- [Introduction to Apache Spark](https://github.com/Balasubramanian-pg/Spark/blob/main/01_foundations/04_rdd_dataframe_dataset.ipynb) `[deep-dive]`
+
+## Level 2: DataFrame API Proficiency
+
+- [Folder: 02_dataframe_api/](https://github.com/Balasubramanian-pg/Spark/tree/main/02_dataframe_api)
+- [01. File Formats Deep Dive](https://github.com/Balasubramanian-pg/Spark/blob/main/02_dataframe_api/01_file_formats.ipynb)
+- [02. JDBC & Cloud Storage Integration](https://github.com/Balasubramanian-pg/Spark/blob/main/02_dataframe_api/02_jdbc_cloud_storage.ipynb)
+- [03. Schema Management](https://github.com/Balasubramanian-pg/Spark/blob/main/02_dataframe_api/03_schema_management.ipynb)
+- [Working with Spark DataFrames: Transformations & Actions](https://github.com/Balasubramanian-pg/Spark/blob/main/02_dataframe_api/04_transformations.ipynb) `[deep-dive]`
+- [05. Aggregations](https://github.com/Balasubramanian-pg/Spark/blob/main/02_dataframe_api/05_aggregations.ipynb)
+- [06. Joins & Set Operations](https://github.com/Balasubramanian-pg/Spark/blob/main/02_dataframe_api/06_joins_set_operations.ipynb)
+- [07. Window Functions](https://github.com/Balasubramanian-pg/Spark/blob/main/02_dataframe_api/07_window_functions.ipynb)
+- [Spark SQL and Temporary Views](https://github.com/Balasubramanian-pg/Spark/blob/main/02_dataframe_api/08_spark_sql_views.ipynb) `[deep-dive]`
+
+## Level 3: Advanced Transformations & UDFs
+
+- [Folder: 03_advanced_transformations/](https://github.com/Balasubramanian-pg/Spark/tree/main/03_advanced_transformations)
+- [01. Complex Data Types](https://github.com/Balasubramanian-pg/Spark/blob/main/03_advanced_transformations/01_complex_types.ipynb)
+- [02. Date and Time Handling](https://github.com/Balasubramanian-pg/Spark/blob/main/03_advanced_transformations/02_date_time.ipynb)
+- [03. String Operations & Regular Expressions](https://github.com/Balasubramanian-pg/Spark/blob/main/03_advanced_transformations/03_strings_regex.ipynb)
+- [04. User-Defined Functions & Pandas UDFs](https://github.com/Balasubramanian-pg/Spark/blob/main/03_advanced_transformations/04_udfs_pandas_udfs.ipynb)
+
+## Level 4: Performance Optimization
+
+- [Folder: 04_performance/](https://github.com/Balasubramanian-pg/Spark/tree/main/04_performance)
+- [01. Execution Plan Analysis](https://github.com/Balasubramanian-pg/Spark/blob/main/04_performance/01_execution_plans.ipynb)
+- [Performance Tuning: Partitions, Shuffling, and Joins](https://github.com/Balasubramanian-pg/Spark/blob/main/04_performance/02_partitioning_skew_aqe.ipynb) `[deep-dive]`
+- [03. Shuffle Optimization](https://github.com/Balasubramanian-pg/Spark/blob/main/04_performance/03_shuffle.ipynb)
+- [04. Broadcast Variables & Broadcast Joins](https://github.com/Balasubramanian-pg/Spark/blob/main/04_performance/04_broadcast.ipynb)
+- [05. Caching and Persistence](https://github.com/Balasubramanian-pg/Spark/blob/main/04_performance/05_caching.ipynb)
+- [06. Memory Management](https://github.com/Balasubramanian-pg/Spark/blob/main/04_performance/06_memory.ipynb)
+- [07. Configuration Tuning](https://github.com/Balasubramanian-pg/Spark/blob/main/04_performance/07_config_tuning.ipynb)
+
+## Level 5: Structured Streaming
+
+- [Folder: 05_streaming/](https://github.com/Balasubramanian-pg/Spark/tree/main/05_streaming)
+- [Structured Streaming: Real-Time Data Processing](https://github.com/Balasubramanian-pg/Spark/blob/main/05_streaming/01_fundamentals.ipynb) `[deep-dive]`
+- [02. Stream Sources](https://github.com/Balasubramanian-pg/Spark/blob/main/05_streaming/02_sources.ipynb)
+- [03. Stream Processing Patterns & Stateful Windows](https://github.com/Balasubramanian-pg/Spark/blob/main/05_streaming/03_stateful_windows.ipynb)
+- [04. Stream Sinks](https://github.com/Balasubramanian-pg/Spark/blob/main/05_streaming/04_sinks.ipynb)
+- [05. Monitoring Streaming Jobs & Recovery](https://github.com/Balasubramanian-pg/Spark/blob/main/05_streaming/05_monitoring_recovery.ipynb)
+
+## Level 6: Machine Learning with MLlib
+
+- [Folder: 06_mllib/](https://github.com/Balasubramanian-pg/Spark/tree/main/06_mllib)
+- [01. Feature Engineering](https://github.com/Balasubramanian-pg/Spark/blob/main/06_mllib/01_feature_engineering.ipynb)
+- [02. ML Pipelines & Hyperparameter Tuning](https://github.com/Balasubramanian-pg/Spark/blob/main/06_mllib/02_pipelines_tuning.ipynb)
+- [03. Classification & Regression](https://github.com/Balasubramanian-pg/Spark/blob/main/06_mllib/03_classification_regression.ipynb)
+- [04. Clustering, Recommendation & Graphs](https://github.com/Balasubramanian-pg/Spark/blob/main/06_mllib/04_clustering_recommendation.ipynb)
+- [05. Model Evaluation](https://github.com/Balasubramanian-pg/Spark/blob/main/06_mllib/05_model_evaluation.ipynb)
+
+## Level 7: Production Engineering
+
+- [Folder: 07_production/](https://github.com/Balasubramanian-pg/Spark/tree/main/07_production)
+- [01. Error Handling & Resilience](https://github.com/Balasubramanian-pg/Spark/blob/main/07_production/01_error_handling.ipynb)
+- [02. Logging, Debugging & Spark UI](https://github.com/Balasubramanian-pg/Spark/blob/main/07_production/02_logging_spark_ui.ipynb)
+- [03. Testing Strategies](https://github.com/Balasubramanian-pg/Spark/blob/main/07_production/03_testing.ipynb)
+- [04. Code Organization](https://github.com/Balasubramanian-pg/Spark/blob/main/07_production/04_code_organisation.ipynb)
+- [05. Deployment Patterns](https://github.com/Balasubramanian-pg/Spark/blob/main/07_production/05_deployment.ipynb)
+
+## Level 8: Ecosystem Integration
+
+- [Folder: 08_ecosystem/](https://github.com/Balasubramanian-pg/Spark/tree/main/08_ecosystem)
+- [01. Delta Lake](https://github.com/Balasubramanian-pg/Spark/blob/main/08_ecosystem/01_delta_lake.ipynb)
+- [02. Apache Iceberg](https://github.com/Balasubramanian-pg/Spark/blob/main/08_ecosystem/02_iceberg.ipynb)
+- [03. Apache Hudi](https://github.com/Balasubramanian-pg/Spark/blob/main/08_ecosystem/03_hudi.ipynb)
+- [04. Catalog Integration](https://github.com/Balasubramanian-pg/Spark/blob/main/08_ecosystem/04_catalogs.ipynb)
+- [05. Workflow Orchestration](https://github.com/Balasubramanian-pg/Spark/blob/main/08_ecosystem/05_orchestration.ipynb)
+- [06. Cloud Platforms](https://github.com/Balasubramanian-pg/Spark/blob/main/08_ecosystem/06_cloud_platforms.ipynb)
+
+## Level 9: Advanced Topics
+
+- [Folder: 09_advanced_topics/](https://github.com/Balasubramanian-pg/Spark/tree/main/09_advanced_topics)
+- [01. Graph Processing](https://github.com/Balasubramanian-pg/Spark/blob/main/09_advanced_topics/01_graph_processing.ipynb)
+- [02. Natural Language Processing](https://github.com/Balasubramanian-pg/Spark/blob/main/09_advanced_topics/02_nlp.ipynb)
+- [03. Custom Extensions & Data Sources](https://github.com/Balasubramanian-pg/Spark/blob/main/09_advanced_topics/03_custom_data_sources.ipynb)
+- [04. Real-time Analytics Architectures](https://github.com/Balasubramanian-pg/Spark/blob/main/09_advanced_topics/04_realtime_architectures.ipynb)
+- [05. Security](https://github.com/Balasubramanian-pg/Spark/blob/main/09_advanced_topics/05_security.ipynb)
+- [06. Multi-language Interoperability](https://github.com/Balasubramanian-pg/Spark/blob/main/09_advanced_topics/06_jvm_interop.ipynb)
+
+## Level 10: Specializations
+
+- [Folder: 10_specializations/](https://github.com/Balasubramanian-pg/Spark/tree/main/10_specializations)
+- [01. Data Lakehouse Architecture](https://github.com/Balasubramanian-pg/Spark/blob/main/10_specializations/01_lakehouse_medallion.ipynb)
+- [02. MLOps with Spark](https://github.com/Balasubramanian-pg/Spark/blob/main/10_specializations/02_mlops.ipynb)
+- [03. Financial Services Patterns](https://github.com/Balasubramanian-pg/Spark/blob/main/10_specializations/03_financial_services.ipynb)
+- [04. IoT Data Processing](https://github.com/Balasubramanian-pg/Spark/blob/main/10_specializations/04_iot.ipynb)
+
+## Project Portfolio
+
+### Beginner Projects
+
+- [Beginner Project 1: ETL Pipeline](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/beginner/01_etl_pipeline.ipynb)
+- [Beginner Project 2: Log Analyzer](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/beginner/02_log_analyzer.ipynb)
+- [Beginner Project 3: Data Quality Checker](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/beginner/03_data_quality_checker.ipynb)
+
+### Intermediate Projects
+
+- [Intermediate Project 1: Recommendation System](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/intermediate/01_recommendation_system.ipynb)
+- [Intermediate Project 2: Streaming Dashboard](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/intermediate/02_streaming_dashboard.ipynb)
+- [Intermediate Project 3: Customer Segmentation](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/intermediate/03_customer_segmentation.ipynb)
+
+### Advanced Projects
+
+- [Advanced Project 1: Delta Lake Implementation](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/advanced/01_delta_lake_implementation.ipynb) `[deep-dive]`
+- [Advanced Project 2: Fraud Detection Pipeline](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/advanced/02_fraud_detection_pipeline.ipynb)
+- [Advanced Project 3: Multi-cloud Data Platform](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/advanced/03_multi_cloud_data_platform.ipynb)
+- [Advanced Project 4: Custom Connector](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/advanced/04_custom_connector.ipynb)
+
+### Expert Projects
+
+- [Expert Project 1: Performance Benchmarking Framework](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/expert/01_performance_benchmarking_framework.ipynb)
+- [Expert Project 2: Open Source Contribution](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/expert/02_open_source_contribution.ipynb)
+- [Expert Project 3: Research Implementation](https://github.com/Balasubramanian-pg/Spark/blob/main/projects/expert/03_research_implementation.ipynb)
+
+## Optional
+
+- [docs/readme.md](https://github.com/Balasubramanian-pg/Spark/blob/main/docs/readme.md): Original roadmap copy in docs directory.
